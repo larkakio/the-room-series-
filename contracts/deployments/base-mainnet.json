@@ -1,0 +1,8 @@
+{
+  "chainId": 8453,
+  "name": "Base Mainnet",
+  "contract": "DailyCheckIn",
+  "address": "0x20261635a09423d885dA6D2aCc75e81268C8dA8C",
+  "deployer": "0xBf1db142910C49D8A0701C7E0762Df04ABe79DfF",
+  "transactionHash": "0xd512619e6d11dc49c2ec4e5e937022216225cc4157d4e42eb40442ca9307b874"
+}
