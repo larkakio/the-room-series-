@@ -13,8 +13,21 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const baseAppId = process.env.NEXT_PUBLIC_BASE_APP_ID;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+/** Base.dev ownership verification — must match dashboard app id */
+const DEFAULT_BASE_APP_ID = "69d2538924f9e4259fec460a";
+
+function siteUrlForMetadata(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) {
+    return process.env.NEXT_PUBLIC_SITE_URL;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
+const siteUrl = siteUrlForMetadata();
+const baseAppId = process.env.NEXT_PUBLIC_BASE_APP_ID ?? DEFAULT_BASE_APP_ID;
 
 export const metadata: Metadata = {
   title: "The Room Series — Neon Chamber",
@@ -30,13 +43,9 @@ export const metadata: Metadata = {
     url: siteUrl,
     images: [{ url: "/app-thumbnail.jpg", width: 1200, height: 628 }],
   },
-  ...(baseAppId
-    ? {
-        other: {
-          "base:app_id": baseAppId,
-        },
-      }
-    : {}),
+  other: {
+    "base:app_id": baseAppId,
+  },
 };
 
 export const viewport: Viewport = {
